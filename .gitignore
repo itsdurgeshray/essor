@@ -1,0 +1,10 @@
+node_modules
+dist
+_raw
+.DS_Store
+.claude/
+v1/
+public/img/
+public/figma.html
+Frame 3.svg
+Group 3.svg
