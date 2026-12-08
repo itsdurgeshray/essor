@@ -8,9 +8,11 @@ export function MotionProvider() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const still = reduced();
+    // phones and tablets: native scrolling and lighter reveals (no smooth-scroll hijack, no blur filters)
+    const touch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
     let lenis: Lenis | null = null;
     const tick = (t: number) => lenis?.raf(t * 1000);
-    if (!still) {
+    if (!still && !touch) {
       lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(tick);
@@ -59,9 +61,9 @@ export function MotionProvider() {
       if (still) return;
       // hero entrance
       const heroIn = gsap.utils.toArray<HTMLElement>('[data-hero] [data-in]');
-      gsap.set(heroIn, { autoAlpha: 0, y: 26, filter: 'blur(8px)' });
-      gsap.to(heroIn, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.3, ease: 'expo.out', stagger: 0.09, delay: 0.15 });
-      gsap.from('.hero-frame', { clipPath: 'inset(4% 3% 4% 3% round 40px)', duration: 1.6, ease: 'expo.out' });
+      gsap.set(heroIn, { autoAlpha: 0, y: 26, filter: touch ? 'none' : 'blur(8px)' });
+      gsap.to(heroIn, { autoAlpha: 1, y: 0, filter: touch ? 'none' : 'blur(0px)', duration: 1.3, ease: 'expo.out', stagger: 0.09, delay: 0.15 });
+      if (!touch) gsap.from('.hero-frame', { clipPath: 'inset(4% 3% 4% 3% round 40px)', duration: 1.6, ease: 'expo.out' });
     });
 
     let ctx2: gsap.Context | null = null;
@@ -69,10 +71,10 @@ export function MotionProvider() {
       if (!still) ctx2 = gsap.context(() => {
         gsap.utils.toArray<HTMLElement>('[data-in]').forEach((el) => {
           if (el.closest('[data-hero]')) return;
-          gsap.set(el, { autoAlpha: 0, y: 30, filter: 'blur(6px)' });
-          ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(el, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.2, ease: 'expo.out' }) });
+          gsap.set(el, { autoAlpha: 0, y: touch ? 18 : 30, filter: touch ? 'none' : 'blur(6px)' });
+          ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(el, { autoAlpha: 1, y: 0, filter: touch ? 'none' : 'blur(0px)', duration: touch ? 0.8 : 1.2, ease: 'expo.out' }) });
         });
-        gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((img) => {
+        if (!touch) gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((img) => {
           gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
         });
       });

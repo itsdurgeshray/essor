@@ -27,7 +27,7 @@ function Widget({ i }: { i: number }) {
             <div className="relative size-12 shrink-0 overflow-hidden rounded-[9px]"><Image src="/photo/court.jpg" alt="" fill quality={75} sizes="48px" className="object-cover" /></div>
             <div className="min-w-0 flex-1">
               <b className="block truncate text-[14px] font-medium tracking-[-0.01em]">Homes shaped around you</b>
-              <span className="text-[12px] text-mute">Portfolio, process, reviews</span>
+              <span className="block truncate text-[12px] text-mute">Portfolio, process, reviews</span>
             </div>
             <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[8px] bg-ink px-2.5 text-[12px] text-white">Enquire<ArrowUpRight className="size-3" strokeWidth={2} /></span>
           </div>

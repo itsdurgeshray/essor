@@ -105,3 +105,5 @@
   ::selection { background: var(--ink); color: var(--bg); }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 }
+
+@layer base { section[id], main [id] { scroll-margin-top: 84px; } }

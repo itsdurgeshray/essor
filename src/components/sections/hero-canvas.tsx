@@ -8,6 +8,8 @@ export function HeroCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
+    // phones keep the sharp still photo: WebGL there costs battery and can stutter scrolling
+    if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768) return;
     let fx: ReturnType<typeof heroGL> = null;
     let st: ScrollTrigger | null = null;
     const img = new window.Image();
