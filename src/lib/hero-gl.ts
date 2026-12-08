@@ -1,5 +1,4 @@
-// Hero photo rendered through WebGL2: drifting valley mist, depth parallax on the cursor,
-// a slow push-in and fine film grain. Falls back to the plain <img> if WebGL2 is missing.
+// Hero photo through WebGL2: drifting valley mist, depth parallax, slow push-in, fine grain.
 const VERT = `#version 300 es
 in vec2 p; out vec2 vUv;
 void main(){ vUv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
@@ -47,16 +46,17 @@ void main(){
 
   // grain + faint vignette
   float g = h(vUv * uRes + fract(uT) * 100.) - .5;
-  c += g * .035;
+  c += g * .018;
   c *= mix(1., smoothstep(1.25, .35, length(vUv - .5)), .25);
   o = vec4(c, 1.);
 }`;
 
-export function heroGL(canvas, imgEl) {
+export function heroGL(canvas: HTMLCanvasElement, imgEl: HTMLImageElement) {
   const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false });
   if (!gl) return null;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-  const prog = gl.createProgram();
+  const g = gl;
+  const sh = (type: number, src: string) => { const s = g.createShader(type)!; g.shaderSource(s, src); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s) || 'shader'); return s; };
+  const prog = gl.createProgram()!;
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
   gl.linkProgram(prog);
@@ -67,25 +67,27 @@ export function heroGL(canvas, imgEl) {
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = (n) => gl.getUniformLocation(prog, n);
+  const U = (n: string) => gl.getUniformLocation(prog, n);
   const u = { res: U('uRes'), img: U('uImg'), mouse: U('uMouse'), t: U('uT'), scroll: U('uScroll'), in: U('uIn') };
 
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgEl);
+  gl.generateMipmap(gl.TEXTURE_2D);
   gl.uniform2f(u.img, imgEl.naturalWidth, imgEl.naturalHeight);
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  let raf = 0;
   let scroll = 0, intro = 0, running = true;
   const t0 = performance.now();
 
   const size = () => {
-    const dpr = Math.min(devicePixelRatio, 1.6);
+    const dpr = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -93,13 +95,14 @@ export function heroGL(canvas, imgEl) {
   };
   size();
   addEventListener('resize', size);
-  addEventListener('pointermove', (e) => {
+  const onMove = (e: PointerEvent) => {
     mouse.tx = (e.clientX / innerWidth) * 2 - 1;
     mouse.ty = -((e.clientY / innerHeight) * 2 - 1);
-  }, { passive: true });
+  };
+  addEventListener('pointermove', onMove, { passive: true });
 
-  const loop = (now) => {
-    requestAnimationFrame(loop);
+  const loop = (now: number) => {
+    raf = requestAnimationFrame(loop);
     if (!running) return;
     const t = (now - t0) / 1000;
     intro += (1 - intro) * 0.02;
@@ -111,7 +114,11 @@ export function heroGL(canvas, imgEl) {
     gl.uniform2f(u.mouse, mouse.x, mouse.y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  requestAnimationFrame(loop);
+  raf = requestAnimationFrame(loop);
   canvas.classList.add('is-ready');
-  return { setScroll: (v) => (scroll = v), setRunning: (v) => (running = v) };
+  return {
+    setScroll: (v: number) => { scroll = v; },
+    setRunning: (v: boolean) => { running = v; },
+    destroy: () => { cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', onMove); },
+  };
 }

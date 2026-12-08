@@ -8,3 +8,8 @@ public/img/
 public/figma.html
 Frame 3.svg
 Group 3.svg
+.next
+out
+_vite/
+*.tsbuildinfo
+next-env.d.ts
