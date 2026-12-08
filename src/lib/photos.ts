@@ -14,4 +14,8 @@ export const photos = { court, hero, hills, house, interior, lake, meadow, sky, 
 export type PhotoName = keyof typeof photos;
 
 /** Resolve a '/photo/name.jpg' path (as used in content) to its static import. */
-export const photo = (path: string) => photos[path.replace(/^\/photo\//, '').replace(/\.jpg$/, '') as PhotoName];
+export const photo = (path: string) => {
+  const img = photos[path.replace(/^\/photo\//, '').replace(/\.jpg$/, '') as PhotoName];
+  if (!img) throw new Error(`Unknown photo "${path}": add it to src/lib/photos.ts`);
+  return img;
+};
