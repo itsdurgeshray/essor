@@ -25,7 +25,7 @@ export function Compare() {
   return (
     <div className="mt-28 max-md:mt-20" data-in>
       <header className="mx-auto mb-14 max-w-[620px] text-center max-md:mb-8">
-        <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[.14em] text-mute uppercase"><DotsIcon className="size-3.5 text-ink/70" />Compare plans</span>
+        <span className="inline-flex items-center gap-2.5 font-mono text-[12px] tracking-[.14em] text-mute uppercase"><DotsIcon className="size-3.5 text-ink/70" />Compare plans</span>
         <h3 className="mt-4 text-[44px] font-normal leading-[1.05] tracking-[-0.045em] text-ink max-md:text-[30px]">Side by side,<br />line by line.</h3>
         <p className="mx-auto mt-4 max-w-[46ch] text-[16px] leading-[1.6] text-mute max-md:text-[15px]">Every plan runs the full Essor system. Higher plans add depth, speed and a closer team. {pricing.footnote}</p>
       </header>
@@ -34,9 +34,9 @@ export function Compare() {
         {/* soft panel behind the plan columns */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 left-[calc(100%*1.15/4.15)] rounded-[24px] bg-stone-2/70" />
         {/* the recommended column, lifted onto a photo card */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-[-14px] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(18,18,17,.55)] ring-1 ring-white/20"
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-[-14px] overflow-hidden rounded-[24px] ring-1 ring-white/20"
           style={{ left: `calc(100% * (1.15 + ${featured}) / 4.15)`, width: 'calc(100% / 4.15)' }}>
-          <Image src="/photo/meadow.jpg" alt="" fill quality={90} sizes="320px" className="object-cover object-[60%_50%]" />
+          <Image src="/photo/meadow.jpg" alt="" fill quality={75} sizes="320px" className="object-cover object-[60%_50%]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,18,16,.62)_0%,rgba(18,18,16,.38)_45%,rgba(18,18,16,.7)_100%)] backdrop-blur-[1px]" />
         </div>
 
@@ -47,7 +47,7 @@ export function Compare() {
             const on = i === featured;
             return (
               <div role="columnheader" key={p.id} className="relative flex flex-col items-center px-4 pt-8 pb-10 text-center">
-                <span className={cn('flex items-center gap-2 text-[19px] font-medium tracking-[-0.02em]', on ? 'text-white' : 'text-ink')}>
+                <span className={cn('flex items-center gap-2.5 text-[19px] font-medium tracking-[-0.02em]', on ? 'text-white' : 'text-ink')}>
                   <Glyph name={p.icon} className={cn('size-[18px]', on ? 'text-white' : 'text-ink')} />{p.name}
                 </span>
                 <span className={cn('mt-1.5 text-[14px]', on ? 'text-white/70' : 'text-mute')}>{p.price} / month</span>

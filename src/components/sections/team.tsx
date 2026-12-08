@@ -1,6 +1,5 @@
 import { team } from '@/content/site';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { EssorMark } from '@/components/essor/icons';
 
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
@@ -9,7 +8,7 @@ export function Team() {
     <section className="pb-[120px] max-md:pb-[88px]" id="team">
       <div className="wrap">
         <header className="sec-head">
-          <h2 className="h2" data-in>{team.title}<br /><span className="mute">{team.mute}</span></h2>
+          <h2 className="h2" data-in>{team.title}</h2>
         </header>
 
         <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-3 max-md:grid-cols-2" data-in>
@@ -27,8 +26,7 @@ export function Team() {
               </figcaption>
             </figure>
           ))}
-          <div className="flex aspect-[4/5] flex-col justify-between rounded-[22px] bg-ink p-6 text-white max-lg:col-span-1 max-md:col-span-2 max-md:aspect-auto max-md:min-h-[150px]">
-            <span className="grid size-11 place-items-center rounded-[12px] bg-white/10"><EssorMark className="h-[18px] w-[22px] text-white" /></span>
+          <div className="flex aspect-[4/5] flex-col justify-end rounded-[22px] bg-ink p-6 text-white max-lg:col-span-1 max-md:col-span-2 max-md:aspect-auto max-md:min-h-[150px]">
             <div>
               <b className="block text-[44px] font-normal leading-none tracking-[-0.045em]">{team.extra.value}</b>
               <p className="mt-3 text-[14px] leading-[1.45] text-white/65">{team.extra.text}</p>

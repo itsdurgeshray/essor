@@ -112,7 +112,6 @@ export function Services() {
             </Card>
           ))}
         </div>
-        <p className="mt-4 hidden items-center gap-2 font-mono text-[11px] text-mute max-md:flex"><span className="h-px w-6 bg-ink/30" />Swipe through all six</p>
       </div>
     </section>
   );

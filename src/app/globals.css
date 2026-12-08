@@ -107,3 +107,9 @@
 }
 
 @layer base { section[id], main [id] { scroll-margin-top: 84px; } }
+
+/* reveal start state is set in CSS before paint, so server HTML never flashes in then out */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-in] { opacity: 0; visibility: hidden; }
+  html.js [data-hero] .h1[data-in] { opacity: 1; visibility: visible; }
+}

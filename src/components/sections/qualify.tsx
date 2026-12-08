@@ -99,7 +99,7 @@ export function Qualify() {
   return (
     <section className="px-3 max-md:px-2" id="qualify">
       <div className="relative isolate overflow-hidden rounded-[26px] px-[var(--gut)] py-[110px] max-md:rounded-[20px] max-md:py-16">
-        <Image src="/photo/hills.jpg" alt="" fill quality={90} sizes="100vw" className="-z-10 object-cover" data-parallax />
+        <Image src="/photo/hills.jpg" alt="" fill quality={75} sizes="100vw" className="-z-10 object-cover" data-parallax />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(243,241,236,.82)_0%,rgba(243,241,236,.35)_32%,rgba(18,18,16,.25)_100%)]" />
 
         <div className="mx-auto max-w-[var(--wrap)]">

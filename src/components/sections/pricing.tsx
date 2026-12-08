@@ -27,7 +27,7 @@ export function Pricing() {
               <Card key={p.id} className={cn('relative isolate gap-0 overflow-hidden rounded-[24px] p-0 py-0 text-[15px] shadow-none max-md:w-[86vw] max-md:shrink-0 max-md:snap-start', dark ? 'text-white ring-0 lg:-my-3' : 'bg-paper text-ink ring-1 ring-ink/[.08]')}>
                 {dark && (
                   <>
-                    <Image src="/photo/lake.jpg" alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 440px" className="-z-10 object-cover" />
+                    <Image src="/photo/lake.jpg" alt="" fill quality={75} sizes="(max-width: 1024px) 100vw, 440px" className="-z-10 object-cover" />
                     <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,18,16,.55)_0%,rgba(18,18,16,.82)_45%,rgba(18,18,16,.92)_100%)]" />
                   </>
                 )}
@@ -67,7 +67,6 @@ export function Pricing() {
           })}
         </div>
 
-        <p className="mt-4 hidden items-center gap-2 font-mono text-[11px] text-mute max-md:flex"><span className="h-px w-6 bg-ink/30" />Swipe to see all three plans</p>
 
         <Compare />
         <div className="md:hidden">

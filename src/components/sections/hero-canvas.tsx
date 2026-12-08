@@ -13,17 +13,19 @@ export function HeroCanvas() {
     let fx: ReturnType<typeof heroGL> = null;
     let st: ScrollTrigger | null = null;
     let cancelled = false;
-    const img = new window.Image();
-    img.decoding = 'async';
-    img.src = '/photo/hero.webp';
-    img.onload = () => {
+    // reuse the photo next/image already downloaded (no second hero download)
+    const img = canvas.parentElement?.querySelector<HTMLImageElement>('img.hero-img');
+    if (!img) return;
+    const start = () => {
       if (cancelled) return;
       try {
         fx = heroGL(canvas, img);
         if (fx) st = ScrollTrigger.create({ trigger: '[data-hero]', start: 'top top', end: 'bottom top', onUpdate: (s) => fx!.setScroll(s.progress), onToggle: (s) => fx!.setRunning(s.isActive) });
       } catch (err) { console.warn('[essor] webgl off', err); }
     };
-    return () => { cancelled = true; img.onload = null; st?.kill(); fx?.destroy(); };
+    if (img.complete && img.naturalWidth) img.decode().then(start, start);
+    else img.addEventListener('load', start, { once: true });
+    return () => { cancelled = true; img.removeEventListener('load', start); st?.kill(); fx?.destroy(); };
   }, []);
   return <canvas ref={ref} className="hero-gl" aria-hidden="true" />;
 }

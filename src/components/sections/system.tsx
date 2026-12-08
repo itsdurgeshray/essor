@@ -25,9 +25,16 @@ function Convergence() {
     const srcs = [...b.querySelectorAll<HTMLElement>('.conv-src li')];
     const outs = [...b.querySelectorAll<HTMLElement>('[data-out]')];
     let paths: SVGPathElement[] = [], outPaths: SVGPathElement[] = [];
+    // each path is sampled once per layout; pulses interpolate these points instead of measuring geometry every frame
+    const samples = new Map<SVGPathElement, { x: number; y: number }[]>();
+    let sizeKey = '';
     const draw = () => {
       if (getComputedStyle(s).display === 'none') return;
       const r = b.getBoundingClientRect(), k = c.getBoundingClientRect();
+      const key = `${Math.round(r.width)}x${Math.round(r.height)}:${Math.round(k.left - r.left)}`;
+      if (key === sizeKey && paths.length) return;
+      sizeKey = key;
+      samples.clear();
       const cx = k.left - r.left, cy = k.top - r.top + k.height / 2, cr = k.right - r.left;
       s.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
       s.innerHTML = '';
@@ -42,8 +49,19 @@ function Convergence() {
     const pulse = (path: SVGPathElement | undefined, dur: number, delay = 0) => {
       if (!path) return;
       const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '2.6'); dot.setAttribute('class', 'pulse'); s.appendChild(dot);
-      const L = path.getTotalLength(), o = { t: 0 };
-      gsap.to(o, { t: 1, duration: dur, delay, ease: 'power1.inOut', onUpdate: () => { const pt = path.getPointAtLength(o.t * L); dot.setAttribute('cx', String(pt.x)); dot.setAttribute('cy', String(pt.y)); dot.setAttribute('opacity', String(Math.sin(o.t * Math.PI))); }, onComplete: () => dot.remove() });
+      let pts = samples.get(path);
+      if (!pts) {
+        const L = path.getTotalLength(), N = 48;
+        pts = Array.from({ length: N + 1 }, (_, i) => { const q = path.getPointAtLength((i / N) * L); return { x: q.x, y: q.y }; });
+        samples.set(path, pts);
+      }
+      const P = pts, o = { t: 0 };
+      gsap.to(o, { t: 1, duration: dur, delay, ease: 'power1.inOut', onUpdate: () => {
+        const f = o.t * (P.length - 1), i = Math.min(P.length - 2, Math.floor(f)), u = f - i;
+        dot.setAttribute('cx', String(P[i].x + (P[i + 1].x - P[i].x) * u));
+        dot.setAttribute('cy', String(P[i].y + (P[i + 1].y - P[i].y) * u));
+        dot.setAttribute('opacity', String(Math.sin(o.t * Math.PI)));
+      }, onComplete: () => dot.remove() });
     };
     let li = 1, alive = true, timer: ReturnType<typeof setInterval> | undefined;
     const cycle = async () => {
@@ -67,7 +85,7 @@ function Convergence() {
   ];
   return (
     <div className="conv" data-in>
-      <Image className="conv-img" src="/photo/hills.jpg" alt="" fill quality={90} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
+      <Image className="conv-img" src="/photo/hills.jpg" alt="" fill quality={75} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
       <div className="conv-ui" ref={box}>
         <ul className="conv-src">
           {system.channels.map((ch, i) => <li key={ch.label}><Brand name={ch.icon} /><span>{ch.label}</span><em className="mono">{ticks[i]}</em></li>)}
@@ -87,7 +105,6 @@ function Convergence() {
           ))}
         </ol>
       </div>
-      <p className="conv-cap mono">{system.caption}</p>
     </div>
   );
 }
@@ -165,7 +182,7 @@ function StepVisual({ i }: { i: number }) {
   if (i === 0) return (
     <div className="ui-site">
       <div className="site-bar"><i /><i /><i /><span>yourfirm.com</span></div>
-      <div className="site-hero"><Image src="/photo/court.jpg" alt="" fill quality={90} sizes="560px" /><div className="site-copy"><b>Homes shaped around how you live.</b><span className="site-btn">Book a consultation</span></div></div>
+      <div className="site-hero"><Image src="/photo/court.jpg" alt="" fill quality={75} sizes="560px" /><div className="site-copy"><b>Homes shaped around how you live.</b><span className="site-btn">Book a consultation</span></div></div>
       <div className="site-row"><span><LayoutTemplate className="ic" strokeWidth={1.6} />Portfolio</span><span><Users className="ic" strokeWidth={1.6} />Process</span><span><Heart className="ic" strokeWidth={1.6} />Reviews</span></div>
     </div>
   );
@@ -173,7 +190,7 @@ function StepVisual({ i }: { i: number }) {
     <>
       <div className="ui-ad">
         <div className="ad-top"><span className="ad-av"><EssorMark /></span><div><b>Your Firm</b><span>Sponsored</span></div><Brand name="meta" className="ad-meta" /></div>
-        <div className="ad-img relative"><Image src="/photo/interior.jpg" alt="" fill quality={90} sizes="320px" /></div>
+        <div className="ad-img relative"><Image src="/photo/interior.jpg" alt="" fill quality={75} sizes="320px" /></div>
         <div className="ad-cta"><span>Luxury villa interiors. Get a design consultation.</span><b>Get quote</b></div>
       </div>
       <div className="ui-toast"><span className="live" /><div><b>New enquiry</b><span>Villa interiors, budget ₹40 to 60 L</span></div></div>
@@ -217,7 +234,7 @@ function Steps() {
         {system.steps.map((s, i) => (
           <article className="step" id={`s${i}`} key={s.n} data-step-panel>
             <div className="step-card">
-              <Image src={PHOTOS[i]} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 920px" data-parallax />
+              <Image src={PHOTOS[i]} alt="" fill quality={75} sizes="(max-width: 1024px) 100vw, 920px" data-parallax />
               <StepVisual i={i} />
             </div>
             <div className="step-foot">

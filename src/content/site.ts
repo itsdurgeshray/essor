@@ -107,7 +107,6 @@ export const system = {
     ['Penthouse interiors', 'Budget ₹75 L, within 2 months'],
   ],
   coreMsgs: ['Qualifying enquiry', 'Checking budget', 'Confirming timeline'],
-  caption: 'Live view of the Essor system. Sample enquiry.',
   steps: [
     { n: '1.0', nav: 'Website', title: 'A website that earns ₹1 crore trust', text: 'Premium, conversion-focused websites that communicate your expertise, showcase your portfolio and build trust with high-value buyers.' },
     { n: '1.1', nav: 'Traffic', title: 'Performance marketing that reaches real buyers', text: 'Meta Ads and Google Ads campaigns targeting buyers with genuine project requirements and budgets. Not random leads.' },
@@ -182,7 +181,6 @@ export const pricing = {
 // PLACEHOLDERS: replace with the real team (photo in /public/team, name, designation).
 export const team = {
   title: 'The team behind your growth.',
-  mute: 'Strategy, design, technology and performance under one roof.',
   members: [
     { name: 'Team member', role: 'Founder & CEO', photo: '' },
     { name: 'Team member', role: 'Co-Founder', photo: '' },

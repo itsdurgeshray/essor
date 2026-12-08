@@ -33,15 +33,15 @@ export function CompareMobile() {
         </TabsList>
       </Tabs>
 
-      <div className={cn('relative isolate mt-4 overflow-hidden rounded-[24px]', photo ? 'text-white shadow-[0_30px_60px_-36px_rgba(18,18,17,.6)]' : 'bg-stone-2/70 text-ink')}>
+      <div className={cn('relative isolate mt-4 overflow-hidden rounded-[24px]', photo ? 'text-white' : 'bg-stone-2/70 text-ink')}>
         {photo && (
           <>
-            <Image src="/photo/meadow.jpg" alt="" fill quality={90} sizes="100vw" className="-z-10 object-cover" />
+            <Image src="/photo/meadow.jpg" alt="" fill quality={75} sizes="100vw" className="-z-10 object-cover" />
             <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,18,16,.62)_0%,rgba(18,18,16,.45)_40%,rgba(18,18,16,.75)_100%)]" />
           </>
         )}
         <div className="flex flex-col items-center px-5 pt-7 pb-6 text-center">
-          <span className="flex items-center gap-2 text-[19px] font-medium tracking-[-0.02em]"><Glyph name={p.icon} className="size-[18px]" />{p.name}</span>
+          <span className="flex items-center gap-2.5 text-[19px] font-medium tracking-[-0.02em]"><Glyph name={p.icon} className="size-[18px]" />{p.name}</span>
           <span className={cn('mt-1.5 text-[14px]', photo ? 'text-white/70' : 'text-mute')}>{p.price} / month</span>
         </div>
         <ul className="px-5">

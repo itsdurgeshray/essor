@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'], weight: ['300', '400', '500', '600'] });
@@ -15,8 +16,13 @@ export const viewport: Viewport = { themeColor: '#F3F1EC' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body>{children}</body>
+    // suppressHydrationWarning: the pre-paint script adds `js` / `motion` classes to <html> before React hydrates
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+      <body>
+        {/* hide reveal blocks before first paint (no SSR flash); unhide after 3s if JS never starts */}
+        <Script id="essor-js" strategy="beforeInteractive">{"document.documentElement.classList.add('js');setTimeout(function(){var d=document.documentElement;if(!d.classList.contains('motion'))d.classList.remove('js')},3000)"}</Script>
+        {children}
+      </body>
     </html>
   );
 }

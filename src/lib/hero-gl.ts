@@ -11,7 +11,8 @@ uniform sampler2D uTex; uniform vec2 uRes, uImg, uMouse; uniform float uT, uScro
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a * n(p); p *= 2.02; a *= .5; } return v; }
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++){ v += a * n(p); p *= 2.02; a *= .5; } return v; }
+float fbm2(vec2 p){ return .5 * n(p) + .25 * n(p * 2.02); }
 
 void main(){
   // cover fit
@@ -34,7 +35,7 @@ void main(){
 
   // drifting mist in the valley band
   vec2 mp = vec2(uv.x * 3. + uT * .025, uv.y * 6.);
-  float m = fbm(mp + fbm(mp * .7 - uT * .02));
+  float m = fbm(mp + fbm2(mp * .7 - uT * .02));
   float band = smoothstep(.18, .42, vUv.y) * smoothstep(.72, .46, vUv.y);
   float mist = smoothstep(.45, .85, m) * band * .32;
   c = mix(c, vec3(.94, .94, .92), mist);
@@ -87,7 +88,8 @@ export function heroGL(canvas: HTMLCanvasElement, imgEl: HTMLImageElement) {
   const t0 = performance.now();
 
   const size = () => {
-    const dpr = Math.min(devicePixelRatio, 2);
+    // the photo is soft and grainy: 1.25x is visually identical and shades ~60% fewer pixels than 2x
+    const dpr = Math.min(devicePixelRatio, 1.25);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -95,7 +97,9 @@ export function heroGL(canvas: HTMLCanvasElement, imgEl: HTMLImageElement) {
   };
   size();
   addEventListener('resize', size);
+  let lastMove = performance.now(), lastDraw = 0;
   const onMove = (e: PointerEvent) => {
+    lastMove = performance.now();
     mouse.tx = (e.clientX / innerWidth) * 2 - 1;
     mouse.ty = -((e.clientY / innerHeight) * 2 - 1);
   };
@@ -104,6 +108,9 @@ export function heroGL(canvas: HTMLCanvasElement, imgEl: HTMLImageElement) {
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (!running) return;
+    // full rate while the cursor moves, ~30fps once idle (the mist drifts slowly)
+    if (now - lastMove > 1500 && now - lastDraw < 32) return;
+    lastDraw = now;
     const t = (now - t0) / 1000;
     intro += (1 - intro) * 0.02;
     mouse.x += (mouse.tx - mouse.x) * 0.045;

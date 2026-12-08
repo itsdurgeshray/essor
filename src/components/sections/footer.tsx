@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="px-3 pt-3 pb-3 max-md:px-2 max-md:pb-2">
       <div className="relative isolate overflow-hidden rounded-[26px] bg-ink text-white max-md:rounded-[20px]">
-        <Image src="/photo/lake.jpg" alt="" fill quality={90} sizes="100vw" className="-z-10 object-cover opacity-90" data-parallax />
+        <Image src="/photo/lake.jpg" alt="" fill quality={75} sizes="100vw" className="-z-10 object-cover opacity-90" data-parallax />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,18,16,.35)_0%,rgba(18,18,16,.72)_42%,rgba(12,12,11,.96)_100%)]" />
 
         <div className="wrap">
