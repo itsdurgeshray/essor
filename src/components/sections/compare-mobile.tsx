@@ -24,16 +24,16 @@ export function CompareMobile() {
   return (
     <div>
       <Tabs value={i} onValueChange={(v) => setI(Number(v))} className="gap-0">
-        <TabsList className="grid h-auto w-full grid-cols-3 rounded-[14px] bg-stone-2 p-1" aria-label="Choose a plan">
+        <TabsList className="!grid !h-[52px] w-full grid-cols-3 items-stretch gap-1 rounded-[14px] bg-stone-2 !p-1" aria-label="Choose a plan">
           {pricing.plans.map((pl, k) => (
-            <TabsTrigger key={pl.id} value={k} className="h-11 rounded-[10px] border-0 text-[14px] font-normal text-ink/55 after:hidden data-active:!bg-ink data-active:font-medium data-active:!text-white data-active:!shadow-[0_6px_16px_-8px_rgba(18,18,17,.6)]">
+            <TabsTrigger key={pl.id} value={k} className="!h-full min-w-0 rounded-[10px] border-0 px-1 py-0 text-[14px] font-normal text-ink/55 after:hidden data-active:!bg-ink data-active:font-medium data-active:!text-white data-active:!shadow-[0_6px_16px_-8px_rgba(18,18,17,.6)]">
               {pl.name}
             </TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
 
-      <div className={cn('relative isolate mt-3 overflow-hidden rounded-[24px]', photo ? 'text-white shadow-[0_30px_60px_-36px_rgba(18,18,17,.6)]' : 'bg-stone-2/70 text-ink')}>
+      <div className={cn('relative isolate mt-4 overflow-hidden rounded-[24px]', photo ? 'text-white shadow-[0_30px_60px_-36px_rgba(18,18,17,.6)]' : 'bg-stone-2/70 text-ink')}>
         {photo && (
           <>
             <Image src="/photo/meadow.jpg" alt="" fill quality={90} sizes="100vw" className="-z-10 object-cover" />
@@ -48,7 +48,7 @@ export function CompareMobile() {
           {rows.map(([, label, ...vals]) => (
             <li key={label} className={cn('flex min-h-[56px] items-center justify-between gap-5 py-3 [&+li]:border-t', photo ? 'border-white/10' : 'border-ink/[.06]')}>
               <span className={cn('text-[14.5px] leading-[1.4]', photo ? 'text-white/85' : 'text-ink')}>{label}</span>
-              <span className="max-w-[48%] shrink-0 text-right">{val(vals[i])}</span>
+              <span className="max-w-[44%] shrink-0 text-right leading-[1.35]">{val(vals[i])}</span>
             </li>
           ))}
         </ul>
