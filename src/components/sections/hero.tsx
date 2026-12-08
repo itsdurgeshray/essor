@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section className="hero" data-hero>
       <div className="hero-frame">
-        <Image className="hero-img" src="/photo/hero.jpg" alt="Modern stone villa in misty green hills" fill priority fetchPriority="high" quality={90} sizes="100vw" />
+        <Image className="hero-img" src="/photo/hero.jpg" alt="Modern stone villa in misty green hills" fill preload fetchPriority="high" quality={90} sizes="100vw" />
         <HeroCanvas />
         <div className="hero-shade" />
 

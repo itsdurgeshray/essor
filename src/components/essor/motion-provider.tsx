@@ -67,7 +67,9 @@ export function MotionProvider() {
     });
 
     let ctx2: gsap.Context | null = null;
+    let disposed = false;
     document.fonts.ready.then(() => {
+      if (disposed) return;
       if (!still) ctx2 = gsap.context(() => {
         gsap.utils.toArray<HTMLElement>('[data-in]').forEach((el) => {
           if (el.closest('[data-hero]')) return;
@@ -92,6 +94,7 @@ export function MotionProvider() {
     ro.observe(document.body);
 
     return () => {
+      disposed = true;
       ro.disconnect(); clearTimeout(t);
       document.removeEventListener('click', onClick);
       ctx.revert(); ctx2?.revert();

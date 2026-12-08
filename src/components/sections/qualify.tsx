@@ -24,6 +24,11 @@ export function Qualify() {
   const card = useRef<HTMLDivElement>(null);
   const inView = useRef(false);
   const first = useRef(true);
+  const advance = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const go = (to: number) => { clearTimeout(advance.current); setStep(to); };
+  useEffect(() => () => clearTimeout(advance.current), []);
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -35,9 +40,12 @@ export function Qualify() {
     }
   }, [step, result]);
 
+  // one pending advance at a time, always to an explicit target, so quick re-picks never skip a question
   const pick = (name: string, idx: number) => {
     setAnswers((a) => ({ ...a, [name]: idx }));
-    setTimeout(() => setStep((s) => (s < N ? s + 1 : s)), 320);
+    const at = qualify.questions.findIndex((x) => x.name === name);
+    clearTimeout(advance.current);
+    advance.current = setTimeout(() => setStep(Math.min(at + 1, N)), 320);
   };
 
   useEffect(() => {
@@ -52,9 +60,10 @@ export function Qualify() {
     return () => { st.kill(); removeEventListener('keydown', onKey); };
   }, [step]);
 
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (step < N) { if (answers[qualify.questions[step].name] !== undefined) setStep(step + 1); return; }
+    if (step < N) { if (answers[qualify.questions[step].name] !== undefined) go(step + 1); return; }
+    if (sending) return;
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     const errs: Record<string, boolean> = {};
     qualify.contact.fields.forEach((f) => {
@@ -67,9 +76,20 @@ export function Qualify() {
       if (firstBad) document.getElementById(`q-${firstBad.name}`)?.focus();
       return;
     }
+    const firstMissing = qualify.questions.findIndex((q) => answers[q.name] === undefined);
+    if (firstMissing >= 0) { go(firstMissing); return; }
     const ok = qualify.questions.every((q) => q.opts[answers[q.name]]?.[1] === 1);
-    console.info('[essor] lead', { ...data, answers, qualified: ok });
-    setResult(ok ? 'ok' : 'no');
+    const picked = Object.fromEntries(qualify.questions.map((q) => [q.name, q.opts[answers[q.name]][0]]));
+    setSending(true); setSendError(false);
+    try {
+      const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, answers: picked, qualified: ok }) });
+      if (!res.ok) throw new Error(String(res.status));
+      setResult(ok ? 'ok' : 'no');
+    } catch {
+      setSendError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   const q = qualify.questions[step];
@@ -126,7 +146,7 @@ export function Qualify() {
                       const done = i < step, current = i === step;
                       return (
                         <button key={name} type="button" role="listitem" aria-label={`Step ${i + 1}${done ? ', answered' : ''}`} disabled={!done}
-                          onClick={() => done && setStep(i)}
+                          onClick={() => done && go(i)}
                           className={cn('h-1.5 rounded-full transition-all duration-500 ease-essor', done ? 'cursor-pointer bg-ink hover:bg-ink/70' : current ? 'bg-ink/35' : 'bg-ink/10')} />
                       );
                     })}
@@ -177,16 +197,17 @@ export function Qualify() {
                   )}
                 </div>
 
+                {sendError && !result && <p role="alert" className="mt-5 text-[14px] text-destructive">We couldn&apos;t send your details. Please check your connection and try again.</p>}
                 {!result && (
                   <div className="mt-8 flex items-center gap-3 border-t border-ink/[.07] pt-5 max-md:mt-6">
                     {step > 0 && (
-                      <Button type="button" variant="subtle" size="e-ghost-sm" onClick={() => setStep((s) => Math.max(0, s - 1))}>
+                      <Button type="button" variant="subtle" size="e-ghost-sm" onClick={() => go(Math.max(0, step - 1))}>
                         <ArrowLeft className="ic" strokeWidth={1.6} /><span>Back</span>
                       </Button>
                     )}
                     <span className="font-mono text-[11px] text-mute max-md:hidden">{q ? `Tip: press 1 to ${q.opts.length}` : 'Press Enter to submit'}</span>
                     <Button type="submit" variant="dark" size="e-md" className={cn('group/button ml-auto transition-opacity', !answered && 'pointer-events-none opacity-0')}>
-                      <span>{step === N ? 'See if we are a fit' : 'Continue'}</span><Square glyph="right" />
+                      <span>{step === N ? (sending ? 'Sending…' : 'See if we are a fit') : 'Continue'}</span><Square glyph="right" />
                     </Button>
                   </div>
                 )}

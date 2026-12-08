@@ -18,6 +18,7 @@ export function Results() {
   const list = useRef<HTMLDivElement>(null);
   const big = useRef<HTMLDivElement>(null);
   const prog = useRef<gsap.core.Tween | null>(null);
+  const hovering = useRef(false);
   const state = useRef({ ...n });
   const c = results.cases[cur];
 
@@ -41,8 +42,8 @@ export function Results() {
     const o = { p: 0 };
     prog.current?.kill();
     prog.current = gsap.to(o, { p: 1, duration: 6, ease: 'none', paused: true, onUpdate: () => setP(o.p), onComplete: () => setCur((i) => (i + 1) % results.cases.length) });
-    const st = ScrollTrigger.create({ trigger: stage.current, start: 'top 75%', end: 'bottom 10%', onToggle: (s) => (s.isActive ? prog.current?.play() : prog.current?.pause()) });
-    if (st.isActive) prog.current.play();
+    const st = ScrollTrigger.create({ trigger: stage.current, start: 'top 75%', end: 'bottom 10%', onToggle: (s) => (s.isActive && !hovering.current ? prog.current?.play() : prog.current?.pause()) });
+    if (st.isActive && !hovering.current) prog.current.play();
     return () => { st.kill(); prog.current?.kill(); };
   }, [cur]);
 
@@ -54,7 +55,7 @@ export function Results() {
           <Cta href="#qualify" className="shrink-0" >{results.cta}</Cta>
         </header>
 
-        <div className="res-stage" ref={stage} data-in onPointerEnter={() => prog.current?.pause()} onPointerLeave={() => prog.current?.play()}>
+        <div className="res-stage" ref={stage} data-in onPointerEnter={(e) => { if (e.pointerType !== 'mouse') return; hovering.current = true; prog.current?.pause(); }} onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; hovering.current = false; prog.current?.play(); }}>
           <Image className="res-img" src="/photo/meadow.jpg" alt="" fill quality={90} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
           <div className="res-grid">
             <Tabs value={cur} onValueChange={(v) => { setP(0); setCur(Number(v)); }} orientation="vertical" className="min-w-0 gap-0 self-start">
