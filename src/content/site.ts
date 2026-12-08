@@ -14,7 +14,7 @@ export const nav = [
 ];
 
 export const hero = {
-  chip: 'Growth partner for architecture, interior design and real estate firms',
+  chip: 'Design. Technology. Marketing. Growth.',
   title: 'A ₹1 Cr to ₹10 Cr project pipeline. Every month.',
   sub: 'One integrated growth system combining website redesign, technology, branding, conversion rate optimisation, performance marketing and AI-powered search visibility.',
   primary: 'Check if your firm qualifies',
