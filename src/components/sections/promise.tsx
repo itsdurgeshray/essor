@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { photos } from '@/lib/photos';
 import { ShieldCheck, Users, SlidersHorizontal, Target } from 'lucide-react';
 import { promise } from '@/content/site';
 import { Cta } from '@/components/essor/cta';
@@ -9,7 +10,7 @@ export function Promise() {
   return (
     <section className="promise">
       <div className="promise-frame">
-        <Image src="/photo/sky.jpg" alt="Open meadow under a wide sky with a small modern house" fill quality={75} sizes="100vw" data-parallax />
+        <Image src={photos.sky} placeholder="blur" alt="Open meadow under a wide sky with a small modern house" fill quality={75} sizes="100vw" data-parallax />
         <div className="promise-copy">
           <span className="chip chip-glass" data-in><ShieldCheck className="ic" strokeWidth={1.6} />{promise.chip}</span>
           <h2 className="h2" data-in>{promise.title[0]}<br />{promise.title[1]}</h2>

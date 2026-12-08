@@ -543,3 +543,6 @@ p, .lead, .hero-sub { text-wrap: pretty; }
   .conv-out li { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18,18,16,.78); }
   .ui-toast, .ui-funnel { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18,18,16,.8); }
 }
+
+/* photo frames carry the photos' own sage-grey so they never look empty, even before the blur preview paints */
+.res-stage, .conv, .step-card, .firms-card, .promise-frame, .hero-frame { background-color: #C9CEC6; }

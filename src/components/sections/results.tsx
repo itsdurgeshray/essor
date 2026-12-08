@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { photos } from '@/lib/photos';
 import { useEffect, useRef, useState } from 'react';
 import { results } from '@/content/site';
 import { Brand } from '@/components/essor/icons';
@@ -69,7 +70,7 @@ export function Results() {
         </header>
 
         <div className="res-stage" ref={stage} data-in onPointerEnter={(e) => { if (e.pointerType !== 'mouse') return; hovering.current = true; prog.current?.pause(); }} onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; hovering.current = false; prog.current?.play(); }}>
-          <Image className="res-img" src="/photo/meadow.jpg" alt="" fill quality={75} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
+          <Image className="res-img" src={photos.meadow} placeholder="blur" loading="eager" fetchPriority="low" alt="" fill quality={75} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
           <div className="res-grid">
             <Tabs value={cur} onValueChange={(v) => setCur(Number(v))} orientation="vertical" className="min-w-0 gap-0 self-start max-md:order-2">
               <TabsList ref={list} variant="line" className="res-tabs h-auto w-full gap-2 bg-transparent p-0 max-md:grid max-md:grid-cols-2" aria-label="Case studies">

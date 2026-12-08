@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { photos, photo } from '@/lib/photos';
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, MapPin, Target, Check, Filter, ChevronRight, Search, LayoutTemplate, Users, Heart } from 'lucide-react';
 import { system } from '@/content/site';
@@ -85,7 +86,7 @@ function Convergence() {
   ];
   return (
     <div className="conv" data-in>
-      <Image className="conv-img" src="/photo/hills.jpg" alt="" fill quality={75} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
+      <Image className="conv-img" src={photos.hills} placeholder="blur" loading="eager" fetchPriority="low" alt="" fill quality={75} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
       <div className="conv-ui" ref={box}>
         <ul className="conv-src">
           {system.channels.map((ch, i) => <li key={ch.label}><Brand name={ch.icon} /><span>{ch.label}</span><em className="mono">{ticks[i]}</em></li>)}
@@ -182,7 +183,7 @@ function StepVisual({ i }: { i: number }) {
   if (i === 0) return (
     <div className="ui-site">
       <div className="site-bar"><i /><i /><i /><span>yourfirm.com</span></div>
-      <div className="site-hero"><Image src="/photo/court.jpg" alt="" fill quality={75} sizes="560px" /><div className="site-copy"><b>Homes shaped around how you live.</b><span className="site-btn">Book a consultation</span></div></div>
+      <div className="site-hero"><Image src={photos.court} placeholder="blur" alt="" fill quality={75} sizes="560px" /><div className="site-copy"><b>Homes shaped around how you live.</b><span className="site-btn">Book a consultation</span></div></div>
       <div className="site-row"><span><LayoutTemplate className="ic" strokeWidth={1.6} />Portfolio</span><span><Users className="ic" strokeWidth={1.6} />Process</span><span><Heart className="ic" strokeWidth={1.6} />Reviews</span></div>
     </div>
   );
@@ -190,7 +191,7 @@ function StepVisual({ i }: { i: number }) {
     <>
       <div className="ui-ad">
         <div className="ad-top"><span className="ad-av"><EssorMark /></span><div><b>Your Firm</b><span>Sponsored</span></div><Brand name="meta" className="ad-meta" /></div>
-        <div className="ad-img relative"><Image src="/photo/interior.jpg" alt="" fill quality={75} sizes="320px" /></div>
+        <div className="ad-img relative"><Image src={photos.interior} placeholder="blur" alt="" fill quality={75} sizes="320px" /></div>
         <div className="ad-cta"><span>Luxury villa interiors. Get a design consultation.</span><b>Get quote</b></div>
       </div>
       <div className="ui-toast"><span className="live" /><div><b>New enquiry</b><span>Villa interiors, budget ₹40 to 60 L</span></div></div>
@@ -234,7 +235,7 @@ function Steps() {
         {system.steps.map((s, i) => (
           <article className="step" id={`s${i}`} key={s.n} data-step-panel>
             <div className="step-card">
-              <Image src={PHOTOS[i]} alt="" fill quality={75} sizes="(max-width: 1024px) 100vw, 920px" data-parallax />
+              <Image src={photo(PHOTOS[i])} placeholder="blur" alt="" fill quality={75} sizes="(max-width: 1280px) 100vw, 1280px" data-parallax />
               <StepVisual i={i} />
             </div>
             <div className="step-foot">

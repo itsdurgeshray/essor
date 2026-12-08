@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { photos } from '@/lib/photos';
 import { Check, Minus, ArrowRight } from 'lucide-react';
 import { pricing, type Cell } from '@/content/site';
 import { Glyph } from '@/components/essor/glyph';
@@ -36,7 +37,7 @@ export function Compare() {
         {/* the recommended column, lifted onto a photo card */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-[-14px] overflow-hidden rounded-[24px] ring-1 ring-white/20"
           style={{ left: `calc(100% * (1.15 + ${featured}) / 4.15)`, width: 'calc(100% / 4.15)' }}>
-          <Image src="/photo/meadow.jpg" alt="" fill quality={75} sizes="320px" className="object-cover object-[60%_50%]" />
+          <Image src={photos.meadow} placeholder="blur" alt="" fill quality={75} sizes="320px" className="object-cover object-[60%_50%]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,18,16,.62)_0%,rgba(18,18,16,.38)_45%,rgba(18,18,16,.7)_100%)] backdrop-blur-[1px]" />
         </div>
 

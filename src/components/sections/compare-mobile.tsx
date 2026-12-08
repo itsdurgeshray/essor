@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { photos } from '@/lib/photos';
 import { useState } from 'react';
 import { Check, Minus } from 'lucide-react';
 import { pricing, type Cell } from '@/content/site';
@@ -36,7 +37,7 @@ export function CompareMobile() {
       <div className={cn('relative isolate mt-4 overflow-hidden rounded-[24px]', photo ? 'text-white' : 'bg-stone-2/70 text-ink')}>
         {photo && (
           <>
-            <Image src="/photo/meadow.jpg" alt="" fill quality={75} sizes="100vw" className="-z-10 object-cover" />
+            <Image src={photos.meadow} placeholder="blur" alt="" fill quality={75} sizes="100vw" className="-z-10 object-cover" />
             <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,18,16,.62)_0%,rgba(18,18,16,.45)_40%,rgba(18,18,16,.75)_100%)]" />
           </>
         )}

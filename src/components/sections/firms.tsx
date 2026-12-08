@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { photo } from '@/lib/photos';
 import { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { firms } from '@/content/site';
@@ -48,7 +49,7 @@ export function Firms() {
 
         <div className="firms-card max-md:order-4 max-md:mt-8" data-in>
           {firms.items.map((f, k) => (
-            <Image key={f.img} className={cn('fc-img', k === i && 'is-on')} src={f.img} alt={f.alt} fill quality={90} sizes="(max-width: 1024px) 100vw, 620px" />
+            <Image key={f.img} className={cn('fc-img', k === i && 'is-on')} src={photo(f.img)} placeholder="blur" alt={f.alt} fill quality={90} sizes="(max-width: 1024px) 100vw, 620px" />
           ))}
           <div className="fc-ui">
             <div className="fc-prompt">

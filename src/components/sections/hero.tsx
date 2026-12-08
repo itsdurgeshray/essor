@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { photos } from '@/lib/photos';
 import { Clock } from 'lucide-react';
 import { hero } from '@/content/site';
 import { Brand } from '@/components/essor/icons';
@@ -10,7 +11,7 @@ export function Hero() {
   return (
     <section className="hero" data-hero>
       <div className="hero-frame">
-        <Image className="hero-img" src="/photo/hero.jpg" alt="Modern stone villa in misty green hills" fill preload fetchPriority="high" quality={90} sizes="100vw" />
+        <Image className="hero-img" src={photos.hero} placeholder="blur" alt="Modern stone villa in misty green hills" fill preload fetchPriority="high" quality={90} sizes="100vw" />
         <HeroCanvas />
         <div className="hero-shade" />
 

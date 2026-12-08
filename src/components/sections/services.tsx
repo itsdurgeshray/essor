@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { photos } from '@/lib/photos';
 import { Check, ArrowUpRight } from 'lucide-react';
 import { services, type BrandIcon } from '@/content/site';
 import { Brand } from '@/components/essor/icons';
@@ -24,7 +25,7 @@ function Widget({ i }: { i: number }) {
             <span className="ml-1 rounded-[6px] bg-stone-2 px-2 py-0.5 text-[11px] text-mute">yourfirm.com</span>
           </div>
           <div className="mt-3 flex items-center gap-3">
-            <div className="relative size-12 shrink-0 overflow-hidden rounded-[9px]"><Image src="/photo/court.jpg" alt="" fill quality={75} sizes="48px" className="object-cover" /></div>
+            <div className="relative size-12 shrink-0 overflow-hidden rounded-[9px]"><Image src={photos.court} placeholder="blur" alt="" fill quality={75} sizes="48px" className="object-cover" /></div>
             <div className="min-w-0 flex-1">
               <b className="block truncate text-[14px] font-medium tracking-[-0.01em]">Homes shaped around you</b>
               <span className="block truncate text-[12px] text-mute">Portfolio, process, reviews</span>
@@ -61,8 +62,8 @@ function Widget({ i }: { i: number }) {
       return (
         <div className={`${widget} !flex-row !justify-start items-center gap-3`}>
           <div className="flex -space-x-3">
-            {['/photo/interior.jpg', '/photo/house.jpg', '/photo/tower.jpg'].map((src) => (
-              <div key={src} className="relative size-12 overflow-hidden rounded-[10px] ring-2 ring-white"><Image src={src} alt="" fill quality={75} sizes="48px" className="object-cover" /></div>
+            {(['interior', 'house', 'tower'] as const).map((src) => (
+              <div key={src} className="relative size-12 overflow-hidden rounded-[10px] ring-2 ring-white"><Image src={photos[src]} alt="" fill quality={75} sizes="48px" className="object-cover" /></div>
             ))}
           </div>
           <div className="min-w-0">
